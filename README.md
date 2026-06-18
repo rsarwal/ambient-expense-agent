@@ -1,89 +1,85 @@
-# ambient-expense-agent
+# Ambient Expense Approval Agent
 
-Simple ReAct agent
-Agent generated with `agents-cli` version `0.5.0`
+An AI-powered expense approval workflow built using Google Agent Development Kit (ADK) and Gemini.
+
+## Overview
+
+This project automates corporate expense approvals using a workflow-based architecture.
+
+- Expenses under $100 are automatically approved.
+- Expenses of $100 or more are reviewed by Gemini for risk assessment.
+- High-value expenses are routed to a human reviewer for final approval or rejection.
+- Workflow state is maintained throughout the approval process.
+
+## Features
+
+- Rule-based expense routing
+- Gemini-powered risk analysis
+- Human-in-the-loop approval workflow
+- Event-driven architecture
+- Configurable approval threshold
+- Pub/Sub-compatible JSON event ingestion
+
+## Workflow
+
+```text
+Expense Submitted
+        ↓
+Parse Expense
+        ↓
+Threshold Check
+
+ < $100            >= $100
+    ↓                  ↓
+Auto Approve      Gemini Review
+                        ↓
+                 Human Approval
+                        ↓
+                  Final Outcome
+```
+
+## Example Input
+
+```json
+{
+  "amount": 500,
+  "description": "Hotel stay"
+}
+```
+
+## Example Outcome
+
+```json
+{
+  "status": "APPROVED",
+  "expense": {
+    "amount": 500,
+    "description": "Hotel stay"
+  },
+  "decision": "approve"
+}
+```
+
+## Tech Stack
+
+- Python
+- Google Agent Development Kit (ADK)
+- Gemini
+- GitHub
+- Event-driven workflows
 
 ## Project Structure
 
-```
-ambient-expense-agent/
-├── app/         # Core agent code
-│   ├── agent.py               # Main agent logic
-│   ├── agent_runtime_app.py    # Agent Runtime application logic
-│   └── app_utils/             # App utilities and helpers
-├── tests/                     # Unit, integration, and load tests
-├── GEMINI.md                  # AI-assisted development guide
-└── pyproject.toml             # Project dependencies
+```text
+expense_agent/
+├── agent.py
+├── config.py
+└── workflow logic
 ```
 
-> 💡 **Tip:** Use [Gemini CLI](https://github.com/google-gemini/gemini-cli) for AI-assisted development - project context is pre-configured in `GEMINI.md`.
+## Future Enhancements
 
-## Requirements
-
-Before you begin, ensure you have:
-- **uv**: Python package manager (used for all dependency management in this project) - [Install](https://docs.astral.sh/uv/getting-started/installation/) ([add packages](https://docs.astral.sh/uv/concepts/dependencies/) with `uv add <package>`)
-- **agents-cli**: Agents CLI - Install with `uv tool install google-agents-cli`
-- **Google Cloud SDK**: For GCP services - [Install](https://cloud.google.com/sdk/docs/install)
-
-
-## Quick Start
-
-Install `agents-cli` and its skills if not already installed:
-
-```bash
-uvx google-agents-cli setup
-```
-
-Install required packages:
-
-```bash
-agents-cli install
-```
-
-Test the agent with a local web server:
-
-```bash
-agents-cli playground
-```
-
-You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`.
-
-## Commands
-
-| Command              | Description                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| `agents-cli install` | Install dependencies using uv                                                         |
-| `agents-cli playground` | Launch local development environment                                                  |
-| `agents-cli lint`    | Run code quality checks                                                               |
-| `agents-cli eval`    | Evaluate agent behavior (generate, grade, analyze, and more — see `agents-cli eval --help`) |
-| `uv run pytest tests/unit tests/integration` | Run unit and integration tests                                                        |
-| `agents-cli deploy`  | Deploy agent to Agent Runtime                                                                |
-| `agents-cli publish gemini-enterprise` | Register deployed agent to Gemini Enterprise                    |
-
-## 🛠️ Project Management
-
-| Command | What It Does |
-|---------|--------------|
-| `agents-cli scaffold enhance` | Add CI/CD pipelines and Terraform infrastructure |
-| `agents-cli infra cicd` | One-command setup of entire CI/CD pipeline + infrastructure |
-| `agents-cli scaffold upgrade` | Auto-upgrade to latest version while preserving customizations |
-
----
-
-## Development
-
-Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
-
-## Deployment
-
-```bash
-gcloud config set project <your-project-id>
-agents-cli deploy
-```
-
-To add CI/CD and Terraform, run `agents-cli scaffold enhance`.
-To set up your production infrastructure, run `agents-cli infra cicd`.
-
-## Observability
-
-Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.
+- PII redaction (SSN and credit card masking)
+- Prompt injection detection
+- Audit logging
+- Production deployment on Google Cloud
